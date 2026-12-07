@@ -1,0 +1,485 @@
+/* ==========================================================================
+   MATERIAL SCIENCE — Full-Bleed Volcanic Basalt Backdrop & Frosted Pillars
+   ========================================================================== */
+
+.ms-section {
+  position: relative;
+  padding-block: clamp(80px, 8vw, 118px);
+  background-color: #070a10;
+  color: #f8fafc;
+  border-top: 2px solid rgba(38, 167, 255, 0.36);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Layered Volcanic Basalt Columns Background + Grid + Dual Atmospheric Scrim */
+.ms-section__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.56;
+  filter: contrast(1.12) saturate(0.7) brightness(0.86);
+}
+
+.ms-section__grid-lines {
+  display: none;
+}
+
+.ms-section__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(7, 10, 16, 0.86) 0%, rgba(7, 10, 16, 0.56) 46%, rgba(7, 10, 16, 0.9) 100%),
+    radial-gradient(ellipse 48% 52% at 14% 18%, rgba(38, 167, 255, 0.22) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 48% at 86% 80%, rgba(225, 29, 72, 0.16) 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.ms-section__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Split Architectural Header */
+.ms-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(38px, 4.2vw, 52px);
+}
+
+.ms-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 10px;
+  border-radius: 9999px;
+  background: rgba(7, 10, 16, 0.68);
+  border: 1px solid rgba(38, 167, 255, 0.36);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  margin-bottom: 18px;
+}
+
+.ms-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #26a7ff;
+  box-shadow: 0 0 0 3px rgba(38, 167, 255, 0.26), 0 0 10px #26a7ff;
+}
+
+.ms-kicker__sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ms-kicker__sub {
+  color: #fda4af;
+}
+
+.ms-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.ms-title__accent {
+  background: linear-gradient(112deg, #ffffff 8%, #7dd3fc 52%, #26a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ms-lead {
+  font-size: clamp(15.5px, 1.2vw, 17.5px);
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 620px;
+}
+
+/* Right Frosted Extrusion Process Card */
+.ms-process {
+  position: relative;
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: rgba(9, 13, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.ms-process::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #e11d48 0%, #26a7ff 100%);
+}
+
+.ms-process__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ms-process__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.ms-process__badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgba(38, 167, 255, 0.14);
+  border: 1px solid rgba(38, 167, 255, 0.36);
+  color: #bae6fd;
+}
+
+.ms-process__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ms-process__step {
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ms-process__num {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.08em;
+}
+
+.ms-process__val {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ms-process__val--crimson {
+  color: #fb7185;
+}
+
+.ms-process__val--azure {
+  color: #7dd3fc;
+}
+
+.ms-process__name {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+/* 3 Frosted Obsidian Glass Pillars */
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ms-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  border-radius: 20px;
+  background: rgba(9, 13, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ms-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.ms-card--azure::before {
+  background: linear-gradient(90deg, #26a7ff 0%, #7dd3fc 60%, transparent 100%);
+}
+
+.ms-card--crimson::before {
+  background: linear-gradient(90deg, #e11d48 0%, #fb7185 60%, transparent 100%);
+}
+
+.ms-card:hover {
+  transform: translateY(-4px);
+}
+
+.ms-card--azure:hover {
+  border-color: rgba(38, 167, 255, 0.52);
+  box-shadow:
+    0 28px 64px -22px rgba(0, 0, 0, 0.78),
+    0 0 36px -14px rgba(38, 167, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ms-card--crimson:hover {
+  border-color: rgba(225, 29, 72, 0.48);
+  box-shadow:
+    0 28px 64px -22px rgba(0, 0, 0, 0.78),
+    0 0 36px -14px rgba(225, 29, 72, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ms-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ms-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.ms-card__icon--azure {
+  background: rgba(38, 167, 255, 0.14);
+  border: 1px solid rgba(38, 167, 255, 0.38);
+  color: #26a7ff;
+}
+
+.ms-card__icon--crimson {
+  background: rgba(225, 29, 72, 0.15);
+  border: 1px solid rgba(225, 29, 72, 0.4);
+  color: #fb7185;
+}
+
+.ms-card--azure:hover .ms-card__icon {
+  background: #26a7ff;
+  border-color: #26a7ff;
+  color: #070a10;
+  transform: translateY(-1px);
+}
+
+.ms-card--crimson:hover .ms-card__icon {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ms-card__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.ms-card__badge--azure {
+  background: rgba(38, 167, 255, 0.12);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #bae6fd;
+}
+
+.ms-card__badge--crimson {
+  background: rgba(225, 29, 72, 0.14);
+  border: 1px solid rgba(225, 29, 72, 0.34);
+  color: #fecdd3;
+}
+
+.ms-card__code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ms-card__code--azure {
+  color: #26a7ff;
+}
+
+.ms-card__code--crimson {
+  color: #fb7185;
+}
+
+.ms-card__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 11px;
+  line-height: 1.22;
+}
+
+.ms-card__desc {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #cbd5e1;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.ms-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ms-card__tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+/* Bottom Frosted Glass Ribbon */
+.ms-ribbon {
+  margin-top: 28px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: rgba(9, 13, 22, 0.76);
+  border: 1px solid rgba(38, 167, 255, 0.25);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ms-ribbon__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.ms-ribbon__copy strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ms-ribbon__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  background: rgba(38, 167, 255, 0.14);
+  border: 1px solid rgba(38, 167, 255, 0.38);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #bae6fd;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ms-ribbon__link:hover {
+  background: #26a7ff;
+  border-color: #26a7ff;
+  color: #070a10;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .ms-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ms-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+  }
+
+  .ms-process__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-ribbon__link {
+    width: 100%;
+    justify-content: center;
+  }
+}

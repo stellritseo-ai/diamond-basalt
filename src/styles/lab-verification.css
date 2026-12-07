@@ -1,0 +1,509 @@
+/* ==========================================================================
+   INDEPENDENT LAB VERIFICATION — Sherbrooke & ASTM D7957 Validation Dossier
+   ========================================================================== */
+
+.lab-section {
+  position: relative;
+  padding-block: clamp(72px, 7.5vw, 108px);
+  background:
+    radial-gradient(ellipse 46% 40% at 8% 15%, rgba(38, 167, 255, 0.055), transparent 70%),
+    radial-gradient(ellipse 44% 38% at 92% 85%, rgba(225, 29, 72, 0.045), transparent 70%),
+    #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lab-section__grid-bg {
+  display: none;
+}
+
+.lab-section__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-Width Header */
+.lab-head {
+  margin-bottom: clamp(28px, 3vw, 38px);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: start;
+}
+
+.lab-grid > * {
+  min-width: 0;
+}
+
+/* Left Column */
+.lab-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-kicker {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.lab-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #26a7ff;
+  box-shadow: 0 0 0 3px rgba(38, 167, 255, 0.2);
+}
+
+.lab-kicker__sep {
+  width: 1px;
+  height: 11px;
+  background: #cbd5e1;
+}
+
+.lab-kicker__sub {
+  color: #e11d48;
+}
+
+.lab-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.75vw, 37px);
+  font-weight: 800;
+  letter-spacing: -0.034em;
+  line-height: 1.14;
+  color: #0f172a;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.lab-title__accent {
+  background: linear-gradient(108deg, #0284c7 0%, #26a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3 Precision Standards Cards */
+.lab-standards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.lab-std {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.lab-std--azure:hover {
+  border-color: rgba(38, 167, 255, 0.45);
+  background: #ffffff;
+}
+
+.lab-std--crimson:hover {
+  border-color: rgba(225, 29, 72, 0.35);
+  background: #ffffff;
+}
+
+.lab-std__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lab-std__icon--azure {
+  background: rgba(38, 167, 255, 0.12);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #0284c7;
+}
+
+.lab-std__icon--crimson {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #e11d48;
+}
+
+.lab-std__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.lab-std__copy strong {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lab-std__copy span {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-prose {
+  font-size: 15px;
+  line-height: 1.72;
+  color: #475569;
+  margin: 0 0 18px;
+}
+
+.lab-prose strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Highlighted Sherbrooke Lab Finding Pull-Quote */
+.lab-quote {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 18px 20px 18px 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.lab-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: linear-gradient(180deg, #26a7ff 0%, #e11d48 100%);
+}
+
+.lab-quote p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #334155;
+}
+
+.lab-quote strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Right Column — Architectural BasaFlex Specimen & Lab Certificate Card */
+.lab-specimen {
+  position: relative;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 24px 60px -24px rgba(15, 23, 42, 0.16),
+    0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.lab-specimen::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e11d48 0%, #26a7ff 100%);
+  z-index: 2;
+}
+
+.lab-specimen__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lab-specimen__head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-specimen__code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.lab-specimen__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #047857;
+}
+
+.lab-specimen__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.lab-specimen__media {
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lab-specimen__media img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lab-specimen:hover .lab-specimen__media img {
+  transform: scale(1.035);
+}
+
+.lab-specimen__caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 24px);
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: rgba(9, 12, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+/* 2x2 Verified Lab Metrics Grid */
+.lab-specimen__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+}
+
+.lab-specimen__metric {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+  border-right: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.lab-specimen__metric:nth-child(2n) {
+  border-right: none;
+}
+
+.lab-specimen__metric:nth-child(3),
+.lab-specimen__metric:nth-child(4) {
+  border-bottom: none;
+}
+
+.lab-specimen__val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 5px;
+}
+
+.lab-specimen__val--crimson {
+  color: #e11d48;
+}
+
+.lab-specimen__val--azure {
+  color: #0284c7;
+}
+
+.lab-specimen__label {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.lab-specimen__note {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Obsidian Laboratory Attribution Footer */
+.lab-specimen__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 22px 20px;
+  background: linear-gradient(135deg, #090c12 0%, #0d2036 60%, #1d0e17 100%);
+  border-top: 1px solid rgba(38, 167, 255, 0.25);
+  color: #f8fafc;
+}
+
+.lab-specimen__lab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lab-specimen__lab-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.lab-specimen__lab-info strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lab-specimen__lab-info span:last-child {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.lab-specimen__seals {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lab-specimen__seals span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #bae6fd;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .lab-title {
+    white-space: normal;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+  }
+
+  .lab-kicker__sep,
+  .lab-kicker__sub {
+    display: none;
+  }
+
+  .lab-standards {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .lab-specimen__head {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .lab-specimen__media img {
+    height: 220px;
+  }
+
+  .lab-specimen__metric {
+    padding: 14px 14px;
+  }
+
+  .lab-specimen__val {
+    font-size: 21px;
+  }
+
+  .lab-specimen__foot {
+    padding: 16px;
+  }
+}

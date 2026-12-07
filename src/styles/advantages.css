@@ -1,0 +1,513 @@
+/* ==========================================================================
+   ENGINEERING ADVANTAGES — Precision Structural Spec Bento & ACI Highlight
+   ========================================================================== */
+
+.adv-section {
+  position: relative;
+  padding-block: clamp(72px, 7vw, 108px);
+  background:
+    radial-gradient(ellipse 46% 38% at 92% 10%, rgba(38, 167, 255, 0.055), transparent 70%),
+    radial-gradient(ellipse 42% 36% at 6% 90%, rgba(225, 29, 72, 0.04), transparent 70%),
+    #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.adv-section__grid-bg {
+  display: none;
+}
+
+.adv-section__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Split Header */
+.adv-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4vw, 54px);
+  align-items: end;
+  margin-bottom: clamp(36px, 4vw, 48px);
+}
+
+.adv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.adv-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #26a7ff;
+  box-shadow: 0 0 0 3px rgba(38, 167, 255, 0.2);
+}
+
+.adv-kicker__sep {
+  width: 1px;
+  height: 11px;
+  background: #cbd5e1;
+}
+
+.adv-kicker__code {
+  color: #e11d48;
+}
+
+.adv-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.55vw, 35px);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+  color: #0f172a;
+  margin: 0 0 14px;
+}
+
+.adv-title__accent {
+  background: linear-gradient(108deg, #0284c7 0%, #26a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.adv-lead {
+  font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height: 1.66;
+  color: #475569;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* Right Obsidian Spec Highlight Card */
+.adv-spec-card {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #090c12 0%, #0d1d31 62%, #180d16 100%);
+  border: 1px solid rgba(38, 167, 255, 0.28);
+  box-shadow:
+    0 20px 48px -22px rgba(9, 12, 18, 0.55),
+    0 0 40px -18px rgba(38, 167, 255, 0.22);
+  padding: 20px 22px 18px;
+  overflow: hidden;
+  color: #f8fafc;
+}
+
+.adv-spec-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #e11d48 0%, #26a7ff 100%);
+}
+
+.adv-spec-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.adv-spec-card__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.adv-spec-card__live {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgba(38, 167, 255, 0.16);
+  border: 1px solid rgba(38, 167, 255, 0.4);
+  color: #bae6fd;
+}
+
+.adv-spec-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adv-spec-card__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adv-spec-card__metric:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.adv-spec-card__val {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.adv-spec-card__val--azure {
+  color: #26a7ff;
+}
+
+.adv-spec-card__val--crimson {
+  color: #fb7185;
+}
+
+.adv-spec-card__metric span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+.adv-spec-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+/* 6-Card Architectural Engineering Bento Grid */
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.adv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 12px 32px -22px rgba(15, 23, 42, 0.12),
+    0 1px 4px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.adv-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adv-card--azure::before {
+  background: linear-gradient(90deg, #26a7ff 0%, #7dd3fc 100%);
+}
+
+.adv-card--crimson::before {
+  background: linear-gradient(90deg, #e11d48 0%, #fb7185 100%);
+}
+
+.adv-card:hover {
+  transform: translateY(-4px);
+}
+
+.adv-card--azure:hover {
+  border-color: rgba(38, 167, 255, 0.5);
+  box-shadow:
+    0 22px 48px -22px rgba(38, 167, 255, 0.24),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05);
+}
+
+.adv-card--crimson:hover {
+  border-color: rgba(225, 29, 72, 0.36);
+  box-shadow:
+    0 22px 48px -22px rgba(225, 29, 72, 0.18),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05);
+}
+
+.adv-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Card Top Row */
+.adv-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adv-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.adv-card__icon--azure {
+  background: rgba(38, 167, 255, 0.11);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #0284c7;
+}
+
+.adv-card__icon--crimson {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #e11d48;
+}
+
+.adv-card--azure:hover .adv-card__icon {
+  background: #26a7ff;
+  border-color: #26a7ff;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.adv-card--crimson:hover .adv-card__icon {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.adv-card__kpi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adv-card__index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+.adv-card__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  line-height: 1.15;
+}
+
+.adv-card__stat strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.adv-card__stat--azure strong {
+  color: #0284c7;
+}
+
+.adv-card__stat--crimson strong {
+  color: #e11d48;
+}
+
+.adv-card__stat span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.adv-card__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 0 0 9px;
+  line-height: 1.25;
+}
+
+.adv-card__desc {
+  font-size: 14px;
+  line-height: 1.64;
+  color: #475569;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.adv-card__proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.adv-card__proof-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.adv-card__proof-dot--azure {
+  background: #26a7ff;
+  box-shadow: 0 0 0 3px rgba(38, 167, 255, 0.2);
+}
+
+.adv-card__proof-dot--crimson {
+  background: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+}
+
+/* Bottom Technical Action Strip */
+.adv-bar {
+  margin-top: 26px;
+  padding: 15px 22px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.adv-bar__text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.adv-bar__text strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.adv-bar__links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.adv-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.adv-bar__link:hover {
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.adv-bar__link--azure {
+  background: rgba(38, 167, 255, 0.1);
+  border-color: rgba(38, 167, 255, 0.34);
+  color: #0284c7;
+}
+
+.adv-bar__link--azure:hover {
+  background: #26a7ff;
+  border-color: #26a7ff;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .adv-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .adv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .adv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adv-spec-card__metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .adv-spec-card__val {
+    font-size: 21px;
+  }
+
+  .adv-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .adv-bar__links {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .adv-bar__link {
+    flex: 1;
+    justify-content: center;
+  }
+}

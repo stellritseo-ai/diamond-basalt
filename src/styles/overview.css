@@ -1,0 +1,493 @@
+/* ==========================================================================
+   MATERIAL OVERVIEW ("WELCOME") SECTION — Architectural Editorial & Dossier
+   ========================================================================== */
+
+.overview-section {
+  position: relative;
+  padding-block: clamp(72px, 7vw, 108px);
+  background:
+    radial-gradient(ellipse 48% 42% at 6% 12%, rgba(38, 167, 255, 0.055), transparent 70%),
+    radial-gradient(ellipse 46% 40% at 94% 88%, rgba(225, 29, 72, 0.045), transparent 70%),
+    #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.overview-section__grid-bg {
+  display: none;
+}
+
+.overview-section__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: start;
+}
+
+/* Left Column */
+.overview-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-kicker {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.overview-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #26a7ff;
+  box-shadow: 0 0 0 3px rgba(38, 167, 255, 0.2);
+}
+
+.overview-kicker__sep {
+  width: 1px;
+  height: 11px;
+  background: #cbd5e1;
+}
+
+.overview-kicker__sub {
+  color: #e11d48;
+}
+
+.overview-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.25vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+  color: #0f172a;
+  margin: 0 0 22px;
+}
+
+.overview-title__accent {
+  background: linear-gradient(108deg, #0284c7 0%, #26a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature Callout Box */
+.overview-callout {
+  position: relative;
+  padding: 22px 24px 20px 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.overview-callout::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: linear-gradient(180deg, #26a7ff 0%, #e11d48 100%);
+}
+
+.overview-callout__lead {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.62;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.overview-callout__sub {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 16px;
+}
+
+.overview-forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.overview-form-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.overview-form-chip svg {
+  color: #0284c7;
+}
+
+/* Dual Authentic Material Provenance Photography */
+.overview-media {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.overview-photo {
+  position: relative;
+  margin: 0;
+  height: 232px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.2);
+  background: #0f172a;
+}
+
+.overview-photo--rebar {
+  background: #f8fafc;
+}
+
+.overview-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.overview-photo:hover img {
+  transform: scale(1.05);
+}
+
+.overview-photo__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(180deg, rgba(9, 12, 18, 0) 0%, rgba(9, 12, 18, 0.72) 55%, rgba(9, 12, 18, 0.94) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overview-photo__caption strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.overview-photo__caption--light {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #e2e8f0;
+}
+
+.overview-photo__caption--light strong {
+  color: #0f172a;
+}
+
+.overview-photo__tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.overview-photo__tag--azure {
+  color: #7dd3fc;
+}
+
+.overview-photo__tag--crimson {
+  color: #e11d48;
+}
+
+.overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Right Column — Architectural Engineering Dossier Card */
+.overview-dossier {
+  position: relative;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 24px 60px -24px rgba(15, 23, 42, 0.14),
+    0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.overview-dossier::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e11d48 0%, #26a7ff 100%);
+}
+
+.overview-dossier__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 17px 26px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.overview-dossier__head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.overview-dossier__code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.overview-dossier__meta {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.overview-dossier__badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(38, 167, 255, 0.11);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #0284c7;
+}
+
+/* Numbered Chapters */
+.overview-chapters {
+  padding: 4px 26px;
+}
+
+.overview-chapter {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 17px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.overview-chapter:last-child {
+  border-bottom: none;
+}
+
+.overview-chapter__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.overview-chapter__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.overview-chapter:hover .overview-chapter__icon {
+  transform: translateY(-1px);
+}
+
+.overview-chapter__icon--azure {
+  background: rgba(38, 167, 255, 0.11);
+  border: 1px solid rgba(38, 167, 255, 0.34);
+  color: #0284c7;
+}
+
+.overview-chapter__icon--crimson {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #e11d48;
+}
+
+.overview-chapter__num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+.overview-chapter__kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.overview-chapter__kicker--azure {
+  color: #0284c7;
+}
+
+.overview-chapter__kicker--crimson {
+  color: #e11d48;
+}
+
+.overview-chapter__title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.overview-chapter__text {
+  font-size: 14px;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+.overview-chapter__text:last-child {
+  margin-bottom: 0;
+}
+
+/* Signature Obsidian Dossier Footer */
+.overview-dossier__foot {
+  padding: 18px 26px 20px;
+  background: linear-gradient(135deg, #090c12 0%, #0d2036 60%, #1c0f18 100%);
+  border-top: 1px solid rgba(38, 167, 255, 0.25);
+  color: #f8fafc;
+}
+
+.overview-dossier__mantra {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.overview-dossier__mantra p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.overview-dossier__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 30px;
+}
+
+.overview-dossier__pills span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(38, 167, 255, 0.3);
+  color: #bae6fd;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .overview-media {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-photo {
+    height: 170px;
+  }
+
+  .overview-dossier__head,
+  .overview-chapters,
+  .overview-dossier__foot {
+    padding-inline: 20px;
+  }
+
+  .overview-chapter {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .overview-chapter__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .overview-actions .btn {
+    width: 100%;
+  }
+
+  .overview-dossier__pills {
+    padding-left: 0;
+  }
+}
