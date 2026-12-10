@@ -1,8 +1,28 @@
-import { useEffect } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { TechnicalDocsLayout } from '../components/TechnicalDocsLayout'
 import { DiviGallery } from '../components/DiviGallery'
-import { MORE_INFO_GALLERY, SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildTechArticleSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
+import { MORE_INFO_GALLERY } from '../data/siteData'
+
+const MORE_INFO_TITLE =
+  'Basalt vs. Steel & Fiberglass Rebar — Engineering Studies & Photo Gallery | Diamond Basalt'
+const MORE_INFO_DESC =
+  'In-depth comparison of steel, galvanized, fiberglass (GFRP) & basalt (BFRP) rebar: 1,700°C manufacturing, 30x lap splices, NCHRP86 & Akron University studies, plus 28 field photos.'
+const MORE_INFO_KEYWORDS = [
+  'basalt rebar vs steel rebar',
+  'basalt rebar vs fiberglass GFRP rebar',
+  'concrete spalling prevention rebar',
+  'how basalt rebar is manufactured',
+  'basalt rebar lap splice 30x diameter',
+  'NCHRP86 basalt rebar report',
+  'University of Akron basalt testing',
+  'basalt rebar installation photos',
+]
 
 const STUDY_LINKS = [
   {
@@ -32,12 +52,38 @@ const STUDY_LINKS = [
 ]
 
 export function MoreInfoPage() {
-  useEffect(() => {
-    document.title = `More Info & Photo Gallery | ${SITE_INFO.name}`
-  }, [])
-
   return (
-    <TechnicalDocsLayout
+    <>
+      <SeoHead
+        title={MORE_INFO_TITLE}
+        description={MORE_INFO_DESC}
+        path="/more-info"
+        keywords={MORE_INFO_KEYWORDS}
+        ogType="article"
+        ogImage="/uploads/2014/11/Finished-rebar-installation-runway.jpg"
+        ogImageAlt="Basalt Rebar runway installation and engineering comparison gallery"
+        jsonLd={[
+          buildWebPageSchema({
+            name: MORE_INFO_TITLE,
+            description: MORE_INFO_DESC,
+            path: '/more-info',
+            image: '/uploads/2014/11/Finished-rebar-installation-runway.jpg',
+          }),
+          buildTechArticleSchema({
+            headline: 'Basalt vs. Steel & Fiberglass Rebar — Engineering Comparison & Field Studies',
+            description: MORE_INFO_DESC,
+            path: '/more-info',
+            keywords: MORE_INFO_KEYWORDS,
+            image: '/uploads/2014/11/Finished-rebar-installation-runway.jpg',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Technical Info', path: '/technical-info' },
+            { name: 'More Info & Photo Gallery', path: '/more-info' },
+          ]),
+        ]}
+      />
+      <TechnicalDocsLayout
       eyebrow="Engineering Deep-Dive & Media"
       title="More Info & Field Photo Gallery"
       subtitle="Comprehensive material comparison (Steel vs. Galvanized vs. Fiberglass vs. Basalt), manufacturing process, structural design guidelines, research studies, and 28 installation photos."
@@ -191,5 +237,6 @@ export function MoreInfoPage() {
       </p>
       <DiviGallery images={MORE_INFO_GALLERY} />
     </TechnicalDocsLayout>
+    </>
   )
 }

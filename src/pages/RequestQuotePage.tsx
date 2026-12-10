@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -16,7 +16,25 @@ import {
   Truck,
 } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../data/seoData'
 import { SITE_INFO } from '../data/siteData'
+import { submitForm } from '../lib/formApi'
+
+const QUOTE_TITLE =
+  'Request a Basalt Rebar Quote — Factory-Direct BFRP Pricing & Freight | Diamond Basalt'
+const QUOTE_DESC =
+  'Configure basalt rebar coils (4–12mm), chopped fiber, geo-mesh & fabric quantities for factory-direct pricing, ASTM D7957 / ACI 440 submittals, and 4x freight density estimates.'
+const QUOTE_KEYWORDS = [
+  'basalt rebar quote',
+  'buy basalt rebar direct',
+  'BFRP rebar price per foot',
+  'basalt rebar coil wholesale pricing',
+  'ASTM D7957 submittal request',
+  'swimming pool shotcrete rebar quote',
+  'marine seawall basalt rebar pricing',
+  'Nashville TN basalt rebar freight',
+]
 
 const QUOTE_PROCESS = [
   {
@@ -90,13 +108,12 @@ export function RequestQuotePage() {
   const [requestSamples, setRequestSamples] = useState(false)
   const [captchaInput, setCaptchaInput] = useState('')
   const [captchaError, setCaptchaError] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
   const captcha = useMemo(() => ({ a: 6, b: 4, answer: 10 }), [])
-
-  useEffect(() => {
-    document.title = `Request a Quote | ${SITE_INFO.name}`
-  }, [])
 
   const toggleProduct = (id: string) => {
     setSelectedProducts((prev) =>
@@ -108,18 +125,50 @@ export function RequestQuotePage() {
     )
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (parseInt(captchaInput.trim(), 10) !== captcha.answer) {
       setCaptchaError(true)
       return
     }
     setCaptchaError(false)
-    setSubmitted(true)
+    setSubmitError('')
+    setSubmitting(true)
+
+    try {
+      await submitForm({
+        formType: 'quote',
+        selectedProducts,
+        application,
+        diameter,
+        quantity,
+        timeline,
+        name,
+        company,
+        email,
+        phone,
+        region,
+        destination,
+        notes,
+        includeSubmittals,
+        requestSamples,
+        website,
+      })
+      setSubmitted(true)
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your quote request right now. Please try again or call +1-615-568-3154.'
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const handleReset = () => {
     setSubmitted(false)
+    setSubmitError('')
     setQuantity('')
     setNotes('')
     setCaptchaInput('')
@@ -127,6 +176,24 @@ export function RequestQuotePage() {
 
   return (
     <article>
+      <SeoHead
+        title={QUOTE_TITLE}
+        description={QUOTE_DESC}
+        path="/request-quote"
+        keywords={QUOTE_KEYWORDS}
+        jsonLd={[
+          buildWebPageSchema({
+            name: QUOTE_TITLE,
+            description: QUOTE_DESC,
+            path: '/request-quote',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Request a Quote', path: '/request-quote' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Request Quote' }]}
         eyebrow="Direct Factory Quotation"
@@ -239,6 +306,16 @@ export function RequestQuotePage() {
                   </div>
                 ) : (
                   <form className="rq-form" onSubmit={handleSubmit}>
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                    />
                     {/* Step 1: Multi-Select Product Selector */}
                     <fieldset className="rq-fieldset">
                       <legend className="rq-legend">
@@ -517,15 +594,25 @@ export function RequestQuotePage() {
                         />
                       </div>
 
-                      <button type="submit" className="btn btn--primary btn--lg">
+                      <button type="submit" className="btn btn--primary btn--lg" disabled={submitting}>
                         <Send size={16} aria-hidden="true" />
-                        <span>Submit Quote Request</span>
+                        <span>{submitting ? 'Sending Request…' : 'Submit Quote Request'}</span>
                       </button>
                     </div>
 
                     {captchaError && (
                       <p className="field-error" style={{ display: 'block', marginTop: 10 }}>
                         Please enter the correct verification sum ({captcha.a} + {captcha.b}).
+                      </p>
+                    )}
+
+                    {submitError && (
+                      <p
+                        role="alert"
+                        className="field-error"
+                        style={{ display: 'block', marginTop: 10 }}
+                      >
+                        {submitError}
                       </p>
                     )}
                   </form>

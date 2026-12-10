@@ -1,9 +1,22 @@
-import { useEffect } from 'react'
 import { Globe, MapPin, Truck } from 'lucide-react'
 import { DiviMap } from '../components/DiviMap'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../data/seoData'
+
+const CLIENT_TITLE =
+  'Basalt Rebar Distribution Network — USA, Puerto Rico, Costa Rica & South America | Diamond Basalt'
+const CLIENT_DESC =
+  'Factory-direct basalt rebar and composite distribution from our Nashville, TN home base across the United States, Puerto Rico, Costa Rica, and South American distributor partners.'
+const CLIENT_KEYWORDS = [
+  'basalt rebar distributors Americas',
+  'Nashville TN basalt rebar warehouse',
+  'Puerto Rico basalt rebar distributor',
+  'Costa Rica BFRP rebar supply',
+  'South America basalt rebar distributors',
+  '4x truckload capacity basalt rebar freight',
+]
 
 const CLIENT_PINS = [
   {
@@ -21,12 +34,25 @@ const CLIENT_PINS = [
 ]
 
 export function ClientListPage() {
-  useEffect(() => {
-    document.title = `Distribution & Client List | ${SITE_INFO.name}`
-  }, [])
-
   return (
     <article>
+      <SeoHead
+        title={CLIENT_TITLE}
+        description={CLIENT_DESC}
+        path="/client-list"
+        keywords={CLIENT_KEYWORDS}
+        jsonLd={[
+          buildWebPageSchema({
+            name: CLIENT_TITLE,
+            description: CLIENT_DESC,
+            path: '/client-list',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Distribution & Client List', path: '/client-list' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Distribution & Clients' }]}
         eyebrow="Americas Supply Network"

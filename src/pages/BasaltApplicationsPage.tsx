@@ -1,14 +1,54 @@
-import { useEffect } from 'react'
 import { TechnicalDocsLayout } from '../components/TechnicalDocsLayout'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildTechArticleSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
+
+const APPS_TITLE =
+  'Basalt Fiber Applications — Fire Protection, 982°C Insulation & Composites | Diamond Basalt'
+const APPS_DESC =
+  'Industrial applications for volcanic basalt fiber: 1,450°C fireproof textiles, high-temperature & cryogenic (−260°C) insulation for turbines and nuclear plants, and recyclable FRP composites.'
+const APPS_KEYWORDS = [
+  'basalt fiber applications',
+  'fireproof basalt textile 1450C',
+  'high temperature basalt insulation HTI',
+  'cryogenic basalt insulation -260C',
+  'nuclear radiation resistant basalt insulation',
+  'automotive exhaust basalt felt',
+  'basalt fiber reinforced composites',
+]
 
 export function BasaltApplicationsPage() {
-  useEffect(() => {
-    document.title = `Basalt Applications | ${SITE_INFO.name}`
-  }, [])
-
   return (
-    <TechnicalDocsLayout
+    <>
+      <SeoHead
+        title={APPS_TITLE}
+        description={APPS_DESC}
+        path="/basalt-applications"
+        keywords={APPS_KEYWORDS}
+        ogType="article"
+        jsonLd={[
+          buildWebPageSchema({
+            name: APPS_TITLE,
+            description: APPS_DESC,
+            path: '/basalt-applications',
+          }),
+          buildTechArticleSchema({
+            headline: 'Industrial Basalt Fiber Applications — Fire Protection, HTI & Composites',
+            description: APPS_DESC,
+            path: '/basalt-applications',
+            keywords: APPS_KEYWORDS,
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Technical Info', path: '/technical-info' },
+            { name: 'Basalt Applications', path: '/basalt-applications' },
+          ]),
+        ]}
+      />
+      <TechnicalDocsLayout
       eyebrow="Industry Use Cases"
       title="Basalt Applications"
       subtitle="From 1,450°C fire protection textiles and nuclear-grade high-temperature insulation to weather-resistant structural composites."
@@ -66,5 +106,6 @@ export function BasaltApplicationsPage() {
         at the recycling stage after separation.
       </p>
     </TechnicalDocsLayout>
+    </>
   )
 }

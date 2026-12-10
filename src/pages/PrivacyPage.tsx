@@ -1,16 +1,33 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../data/seoData'
 import { SITE_INFO } from '../data/siteData'
 
-export function PrivacyPage() {
-  useEffect(() => {
-    document.title = `Privacy Policy | ${SITE_INFO.name}`
-  }, [])
+const PRIVACY_TITLE = `Privacy Policy | ${SITE_INFO.name}`
+const PRIVACY_DESC =
+  'Privacy policy explaining how Diamond Basalt Rebar collects, uses, and protects personal and commercial inquiry data.'
 
+export function PrivacyPage() {
   return (
     <article>
+      <SeoHead
+        title={PRIVACY_TITLE}
+        description={PRIVACY_DESC}
+        path="/privacy"
+        jsonLd={[
+          buildWebPageSchema({
+            name: PRIVACY_TITLE,
+            description: PRIVACY_DESC,
+            path: '/privacy',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Privacy Policy', path: '/privacy' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]}
         eyebrow="Legal & Data Protection"

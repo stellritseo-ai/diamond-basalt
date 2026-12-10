@@ -1,0 +1,46 @@
+# Diamond Basalt Rebar — Search Engine & AI Crawler Directives
+# https://diamondbasalt.com
+
+User-agent: *
+Allow: /
+Disallow: /my-account
+Disallow: /search
+Disallow: /40-2
+Disallow: /home-dev
+
+# Search & AI Search / Generative Engine Bots (Explicitly Welcome)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://diamondbasalt.com/sitemap.xml
+
+# Machine-readable AI knowledge files (GEO / AI Visibility)
+# https://diamondbasalt.com/llms.txt
+# https://diamondbasalt.com/llms-full.txt

@@ -1,18 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Lock } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
+import { SeoHead } from '../components/SeoHead'
 import { SITE_INFO } from '../data/siteData'
 
 export function AccountPage() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [notice, setNotice] = useState('')
-
-  useEffect(() => {
-    document.title = `My Account | ${SITE_INFO.name}`
-  }, [])
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
@@ -23,6 +20,12 @@ export function AccountPage() {
 
   return (
     <article>
+      <SeoHead
+        title={`Client Portal & My Account | ${SITE_INFO.name}`}
+        description="Commercial and distributor client sign-in for Diamond Basalt Rebar orders, invoices, and repeat basalt rebar coil supply."
+        path="/my-account"
+        noindex
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'My Account' }]}
         eyebrow="Client Portal"

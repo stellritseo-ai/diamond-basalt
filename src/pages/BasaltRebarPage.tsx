@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -14,7 +13,12 @@ import {
 import { DiviTabs } from '../components/DiviTabs'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildTechArticleSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
 
 const TOP_REASONS = [
   'Basalt rebar is stronger than fiberglass and steel in tensile strength.',
@@ -200,13 +204,54 @@ const TABS = [
   },
 ]
 
-export function BasaltRebarPage() {
-  useEffect(() => {
-    document.title = `Basalt Rebar | ${SITE_INFO.name}`
-  }, [])
+const BASALT_REBAR_TITLE =
+  'Basalt Rebar (BFRP) — Non-Corrosive Alternative to Steel & Fiberglass Rebar | Diamond Basalt'
+const BASALT_REBAR_DESC =
+  'Volcanic Basalt Rebar (BFRP) for seawalls, bridge decks, pools & geopolymer concrete. 2.5x stronger than steel, 18% higher modulus than GFRP, 0% rust, ASTM D7957 & ACI 440 compliant.'
+const BASALT_REBAR_KEYWORDS = [
+  'basalt rebar',
+  'BFRP rebar',
+  'volcanic basalt concrete reinforcement',
+  'basalt rebar vs steel rebar',
+  'basalt rebar vs fiberglass GFRP rebar',
+  'sea wall non-corrosive rebar',
+  'bridge deck BFRP rebar',
+  'geopolymer concrete reinforcement',
+  'thermal expansion coefficient basalt rebar',
+  'ASTM D7957 BFRP rebar',
+]
 
+export function BasaltRebarPage() {
   return (
     <article>
+      <SeoHead
+        title={BASALT_REBAR_TITLE}
+        description={BASALT_REBAR_DESC}
+        path="/basalt-rebar"
+        keywords={BASALT_REBAR_KEYWORDS}
+        ogType="article"
+        ogImage="/uploads/2014/11/Screen-Shot-2014-11-06-at-5.05.19-PM.png"
+        ogImageAlt="Helical ribbed and sand-coated BFRP Basalt Rebar profiles"
+        jsonLd={[
+          buildWebPageSchema({
+            name: BASALT_REBAR_TITLE,
+            description: BASALT_REBAR_DESC,
+            path: '/basalt-rebar',
+            image: '/uploads/2014/11/Screen-Shot-2014-11-06-at-5.05.19-PM.png',
+          }),
+          buildTechArticleSchema({
+            headline: 'Basalt Rebar (BFRP) — Volcanic Concrete Reinforcement Technology',
+            description: BASALT_REBAR_DESC,
+            path: '/basalt-rebar',
+            keywords: BASALT_REBAR_KEYWORDS,
+            image: '/uploads/2014/11/Screen-Shot-2014-11-06-at-5.05.19-PM.png',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Basalt Rebar', path: '/basalt-rebar' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Basalt Rebar' }]}
         eyebrow="Core Reinforcement Technology"

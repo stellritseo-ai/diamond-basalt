@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Phone } from 'lucide-react'
 import { DiviTabs } from '../components/DiviTabs'
+import { SeoHead } from '../components/SeoHead'
 import { SITE_INFO } from '../data/siteData'
+import { submitForm } from '../lib/formApi'
 
 const BASALT_REBAR_TABS = [
   {
@@ -97,6 +99,9 @@ const BASALT_REBAR_TABS = [
 
 export function LegacyHomePage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [website, setWebsite] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -105,17 +110,37 @@ export function LegacyHomePage() {
     comment: '',
   })
 
-  useEffect(() => {
-    document.title = `HOME | ${SITE_INFO.name}`
-  }, [])
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitError('')
+    setSubmitting(true)
+    try {
+      await submitForm({
+        formType: 'legacy-quote',
+        ...formData,
+        website,
+      })
+      setSubmitted(true)
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your quote request right now. Please try again or call +1-615-568-3154.'
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <article>
+      <SeoHead
+        title={`Diamond Basalt Rebar | BFRP Structural Concrete Reinforcement`}
+        description="Legacy overview of Diamond Basalt Rebar (BFRP) concrete reinforcement. Visit diamondbasalt.com for the complete catalog and ASTM D7957 specs."
+        path="/40-2"
+        canonicalPath="/"
+        noindex
+      />
       <section className="page-hero bg-arch-grid">
         <div className="page-hero__glow" />
         <div className="wrap page-hero__inner">
@@ -163,6 +188,16 @@ export function LegacyHomePage() {
               </div>
             ) : (
               <form className="form-grid" onSubmit={handleSubmit}>
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                />
                 <div className="form-row-2">
                   <div className="field">
                     <label htmlFor="legacy-name">Name *</label>
@@ -221,10 +256,15 @@ export function LegacyHomePage() {
                   <span className="field-error">Please enter your question or comment.</span>
                 </div>
                 <div>
-                  <button type="submit" className="btn btn--primary btn--lg">
-                    Submit Quote Request
+                  <button type="submit" className="btn btn--primary btn--lg" disabled={submitting}>
+                    {submitting ? 'Sending Request…' : 'Submit Quote Request'}
                   </button>
                 </div>
+                {submitError && (
+                  <p role="alert" className="field-error" style={{ display: 'block' }}>
+                    {submitError}
+                  </p>
+                )}
               </form>
             )}
           </div>

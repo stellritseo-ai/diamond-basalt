@@ -1,8 +1,14 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, Layers } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+  PRODUCT_SEO_MAP,
+} from '../data/seoData'
 import { PRODUCT_PROJECTS, SITE_INFO, type ProductVariant } from '../data/siteData'
 
 function VariantSpecCard({ variant }: { variant: ProductVariant }) {
@@ -37,15 +43,16 @@ export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const project = PRODUCT_PROJECTS.find((p) => p.slug === slug)
 
-  useEffect(() => {
-    document.title = project
-      ? `${project.title} | ${SITE_INFO.name}`
-      : `Product Not Found | ${SITE_INFO.name}`
-  }, [project])
-
   if (!project) {
     return (
       <article>
+        <SeoHead
+          title={`Product Not Found | ${SITE_INFO.name}`}
+          description="The requested basalt product specification could not be located in the active Diamond Basalt Rebar catalog."
+          path={`/project/${slug ?? ''}`}
+          canonicalPath="/basalt-product-list"
+          noindex
+        />
         <PageHero
           breadcrumbs={[
             { label: 'Home', to: '/' },
@@ -80,9 +87,39 @@ export function ProductDetailPage() {
         : 'variant-grid'
 
   const related = PRODUCT_PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3)
+  const seo = PRODUCT_SEO_MAP[project.slug]
+  const pageTitle = seo?.title ?? `${project.heading} Specifications | ${SITE_INFO.name}`
+  const pageDesc =
+    seo?.description ??
+    `${project.heading} (${project.subheading}). Factory-direct volcanic basalt composite reinforcement from Diamond Basalt Rebar.`
+  const productPath = `/project/${project.slug}`
 
   return (
     <article>
+      <SeoHead
+        title={pageTitle}
+        description={pageDesc}
+        path={productPath}
+        keywords={seo?.keywords}
+        ogType="product"
+        ogImage={project.featuredImage}
+        ogImageAlt={`${project.heading} — Diamond Basalt Rebar`}
+        jsonLd={[
+          buildWebPageSchema({
+            name: pageTitle,
+            description: pageDesc,
+            path: productPath,
+            type: 'ItemPage',
+            image: project.featuredImage,
+          }),
+          buildProductSchema(project),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Basalt Product List', path: '/basalt-product-list' },
+            { name: project.heading, path: productPath },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[
           { label: 'Home', to: '/' },

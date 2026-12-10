@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { GeoGuard } from './components/GeoGuard'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { LegacyHomePage } from './pages/LegacyHomePage'
@@ -20,8 +21,9 @@ import { SearchPage } from './pages/SearchPage'
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <GeoGuard>
+      <BrowserRouter>
+        <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="/home-dev" element={<HomePage />} />
@@ -46,8 +48,9 @@ export function App() {
           <Route path="/search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </GeoGuard>
   )
 }
 

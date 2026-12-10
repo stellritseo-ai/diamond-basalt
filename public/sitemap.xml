@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Core Flagship Pages -->
+  <url>
+    <loc>https://diamondbasalt.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/Basalt-Reinforcing-Bar-Pack2.jpg</image:loc>
+      <image:title>Diamond Basalt Rebar — Non-Corrosive BFRP Structural Concrete Reinforcement</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/basalt-rebar</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/basalt-product-list</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/request-quote</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- 7 Industrial Basalt Product Lines -->
+  <url>
+    <loc>https://diamondbasalt.com/project/basalt-rebar</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/Basalt-Reinforcing-Bar-Pack2.jpg</image:loc>
+      <image:title>Basalt Rebar Coils 4mm to 12mm (BRB-4 through BRB-12)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/chopped-fiber</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/BCF-12-16-2-Basalt-Chopped-Fiber.jpg</image:loc>
+      <image:title>Basalt Chopped Fiber for Concrete &amp; Geo-Polymer Castings</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/unidirectional-basalt-fabric</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/05/IMG_5918.jpg</image:loc>
+      <image:title>Uni-Directional Basalt Roving Fabrics 200g to 300g/m2</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/basalt-meshes</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/Mesh-5-100-Basalt-Mesh.jpg</image:loc>
+      <image:title>Basalt Geo-Mesh for Asphalt &amp; Concrete Reinforcement</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/basalt-needle-felt-mat</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/05/Screen-Shot-2016-05-27-at-11.51.26-AM.png</image:loc>
+      <image:title>Basalt Needle Felt Mat High-Temperature Insulation</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/basalt-rigid-board</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/BB-9-Basalt-Rigid-Board.jpg</image:loc>
+      <image:title>Basalt Rigid Thermal &amp; Acoustic Board Sheets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/project/basalt-rope</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://diamondbasalt.com/uploads/2016/06/Basalt-Rope.jpg</image:loc>
+      <image:title>Basalt 3-Ply Twisted High-Temperature Rope</image:title>
+    </image:image>
+  </url>
+
+  <!-- Engineering, ACI Codes & Knowledge Base -->
+  <url>
+    <loc>https://diamondbasalt.com/technical-info</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/basalt-rebar-aci-codes</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/basalt-applications</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/more-info</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/faqs</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Regional Supply, Contact & Legal -->
+  <url>
+    <loc>https://diamondbasalt.com/client-list</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/terms</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://diamondbasalt.com/privacy</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+</urlset>

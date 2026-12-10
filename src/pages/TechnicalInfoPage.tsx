@@ -1,16 +1,54 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { TechnicalDocsLayout } from '../components/TechnicalDocsLayout'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildTechArticleSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
+
+const TECH_TITLE =
+  'Basalt Rebar Technical Info — ACI 440.6-08 Cover, Pervious Concrete & Weight | Diamond Basalt'
+const TECH_DESC =
+  'Engineering installation guidelines for BFRP basalt rebar: 0.75-inch concrete cover per ACI 440.6-08, pervious concrete reinforcement without rust spalling, and #5 bar weight vs. steel.'
+const TECH_KEYWORDS = [
+  'basalt rebar technical specifications',
+  'ACI 440.6-08 concrete cover 0.75 inch',
+  'pervious concrete basalt rebar',
+  'basalt rebar weight vs steel rebar',
+  '650ft basalt rebar coil handling',
+  'BFRP rebar installation guidelines',
+]
 
 export function TechnicalInfoPage() {
-  useEffect(() => {
-    document.title = `Technical Info | ${SITE_INFO.name}`
-  }, [])
-
   return (
-    <TechnicalDocsLayout
+    <>
+      <SeoHead
+        title={TECH_TITLE}
+        description={TECH_DESC}
+        path="/technical-info"
+        keywords={TECH_KEYWORDS}
+        ogType="article"
+        jsonLd={[
+          buildWebPageSchema({
+            name: TECH_TITLE,
+            description: TECH_DESC,
+            path: '/technical-info',
+          }),
+          buildTechArticleSchema({
+            headline: 'Basalt Rebar Technical Info — Coverage, Pervious Concrete & Field Weight',
+            description: TECH_DESC,
+            path: '/technical-info',
+            keywords: TECH_KEYWORDS,
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Technical Info', path: '/technical-info' },
+          ]),
+        ]}
+      />
+      <TechnicalDocsLayout
       eyebrow="Engineering Reference"
       title="Technical Info"
       subtitle="ACI 440.6-08 installation guidelines, reduced 0.75-inch concrete coverage, pervious concrete compatibility, and field weight savings."
@@ -82,5 +120,6 @@ export function TechnicalInfoPage() {
         </Link>
       </div>
     </TechnicalDocsLayout>
+    </>
   )
 }

@@ -1,6 +1,26 @@
-import { useEffect } from 'react'
 import { TechnicalDocsLayout } from '../components/TechnicalDocsLayout'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildTechArticleSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
+
+const ACI_TITLE =
+  'Basalt Rebar ACI Codes & ASTM Standards (ACI 440.1R, 440.6-08, ASTM D7205) | Diamond Basalt'
+const ACI_DESC =
+  'Building inspector approval guide for BFRP basalt rebar: ACI 440.1R-06, ACI 440.6-08, ACI 440.5-08, ACI 440R-07, ASTM D7205, ASTM D7957, ISO 9001, and AASHTO T-21 standards.'
+const ACI_KEYWORDS = [
+  'basalt rebar ACI codes',
+  'ACI 440.1R-06 basalt rebar',
+  'ACI 440.6-08 BFRP',
+  'ACI 440.5-08',
+  'ACI 440R-07 basalt FRP',
+  'ASTM D7205 basalt rebar testing',
+  'ASTM D7957 basalt rebar',
+  'building inspector approval basalt rebar',
+  'ISIS Design Manual No 3 FRP',
+]
 
 const ASTM_STANDARDS = [
   { code: 'ASTM D7205', desc: 'Standard Test Method for Tensile Properties of Fiber Reinforced Polymer Matrix Composite Bars' },
@@ -14,12 +34,34 @@ const ASTM_STANDARDS = [
 ]
 
 export function BasaltAciCodesPage() {
-  useEffect(() => {
-    document.title = `Basalt Rebar ACI Codes | ${SITE_INFO.name}`
-  }, [])
-
   return (
-    <TechnicalDocsLayout
+    <>
+      <SeoHead
+        title={ACI_TITLE}
+        description={ACI_DESC}
+        path="/basalt-rebar-aci-codes"
+        keywords={ACI_KEYWORDS}
+        ogType="article"
+        jsonLd={[
+          buildWebPageSchema({
+            name: ACI_TITLE,
+            description: ACI_DESC,
+            path: '/basalt-rebar-aci-codes',
+          }),
+          buildTechArticleSchema({
+            headline: 'Basalt Rebar ACI 440 Building Codes & ASTM Test Standards',
+            description: ACI_DESC,
+            path: '/basalt-rebar-aci-codes',
+            keywords: ACI_KEYWORDS,
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Technical Info', path: '/technical-info' },
+            { name: 'Basalt Rebar ACI Codes', path: '/basalt-rebar-aci-codes' },
+          ]),
+        ]}
+      />
+      <TechnicalDocsLayout
       eyebrow="Regulatory & Building Inspector Compliance"
       title="Basalt Rebar ACI Codes & Standards"
       subtitle="American Concrete Institute (ACI 440), ASTM test specifications, ISO 9001 certification, design manuals, and technical committees."
@@ -123,5 +165,6 @@ export function BasaltAciCodesPage() {
         <li>AASHTO Bridge Subcommittee: T-21 FRP Composites</li>
       </ul>
     </TechnicalDocsLayout>
+    </>
   )
 }

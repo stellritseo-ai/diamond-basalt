@@ -1,9 +1,26 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Clock, Globe, Mail, MapPin, Phone, Send, User } from 'lucide-react'
 import { DiviMap } from '../components/DiviMap'
 import { PageHero } from '../components/PageHero'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../data/seoData'
 import { PRODUCT_PROJECTS, SITE_INFO } from '../data/siteData'
+import { submitForm } from '../lib/formApi'
+
+const CONTACT_TITLE =
+  'Contact Diamond Basalt Rebar — Nashville, TN HQ & Americas Supply Desk'
+const CONTACT_DESC =
+  'Contact Jonathan Rodriguez at Diamond Basalt Rebar (98 Vaden Drive, Nashville, TN 37211; +1-615-568-3154) for factory-direct BFRP rebar, chopped fiber, geo-mesh & Americas freight.'
+const CONTACT_KEYWORDS = [
+  'contact Diamond Basalt Rebar',
+  'Nashville TN basalt rebar distributor',
+  'basalt rebar supplier USA',
+  'Puerto Rico basalt rebar delivery',
+  'Costa Rica basalt rebar supplier',
+  'South America basalt rebar distributor',
+  'buy BFRP rebar direct',
+]
 
 const CONTACT_PINS = [
   {
@@ -22,26 +39,65 @@ export function ContactPage() {
   const [message, setMessage] = useState('')
   const [captchaInput, setCaptchaInput] = useState('')
   const [captchaError, setCaptchaError] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
   const captcha = useMemo(() => ({ a: 7, b: 5, answer: 12 }), [])
 
-  useEffect(() => {
-    document.title = `Contact | ${SITE_INFO.name}`
-  }, [])
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (parseInt(captchaInput.trim(), 10) !== captcha.answer) {
       setCaptchaError(true)
       return
     }
     setCaptchaError(false)
-    setSubmitted(true)
+    setSubmitError('')
+    setSubmitting(true)
+
+    try {
+      await submitForm({
+        formType: 'contact',
+        name,
+        email,
+        phone,
+        product,
+        message,
+        website,
+      })
+      setSubmitted(true)
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message right now. Please try again or call +1-615-568-3154.'
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <article>
+      <SeoHead
+        title={CONTACT_TITLE}
+        description={CONTACT_DESC}
+        path="/contact"
+        keywords={CONTACT_KEYWORDS}
+        jsonLd={[
+          buildWebPageSchema({
+            name: CONTACT_TITLE,
+            description: CONTACT_DESC,
+            path: '/contact',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
         eyebrow="Direct Sales & Engineering Desk"
@@ -95,6 +151,16 @@ export function ContactPage() {
                   </div>
                 ) : (
                   <form className="form-grid" onSubmit={handleSubmit}>
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                    />
                     <div className="form-row-2">
                       <div className="field">
                         <label htmlFor="contact-name">Full Name *</label>
@@ -214,14 +280,21 @@ export function ContactPage() {
                         />
                       </div>
 
-                      <button type="submit" className="btn btn--primary btn--lg">
-                        <Send size={16} aria-hidden="true" /> Submit Inquiry
+                      <button type="submit" className="btn btn--primary btn--lg" disabled={submitting}>
+                        <Send size={16} aria-hidden="true" />{' '}
+                        {submitting ? 'Sending Inquiry…' : 'Submit Inquiry'}
                       </button>
                     </div>
 
                     {captchaError && (
                       <p className="field-error" style={{ display: 'block' }}>
                         Please enter the correct verification sum ({captcha.a} + {captcha.b}).
+                      </p>
+                    )}
+
+                    {submitError && (
+                      <p role="alert" className="field-error" style={{ display: 'block' }}>
+                        {submitError}
                       </p>
                     )}
                   </form>

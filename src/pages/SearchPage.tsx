@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Search } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
+import { SeoHead } from '../components/SeoHead'
 import { SEARCHABLE_PAGES, SITE_INFO } from '../data/siteData'
 
 export function SearchPage() {
@@ -12,9 +13,6 @@ export function SearchPage() {
 
   useEffect(() => {
     setInput(initialQuery)
-    document.title = initialQuery
-      ? `Search: ${initialQuery} | ${SITE_INFO.name}`
-      : `Search | ${SITE_INFO.name}`
   }, [initialQuery])
 
   const query = initialQuery.trim().toLowerCase()
@@ -34,6 +32,16 @@ export function SearchPage() {
 
   return (
     <article>
+      <SeoHead
+        title={
+          initialQuery
+            ? `Search: ${initialQuery} | ${SITE_INFO.name}`
+            : `Search Catalog & Engineering Docs | ${SITE_INFO.name}`
+        }
+        description="Search Diamond Basalt Rebar products, SKUs, ACI 440 building codes, ASTM D7957 specs, FAQs, and distribution coverage."
+        path="/search"
+        noindex
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Site Search' }]}
         eyebrow="Site Index"

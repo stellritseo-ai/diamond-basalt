@@ -4,3 +4,8 @@ dist-ssr
 *.local
 *.zip
 .DS_Store
+
+# Environment secrets (NEVER commit)
+.env
+.env.*
+!.env.example

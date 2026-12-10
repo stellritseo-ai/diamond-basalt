@@ -1,16 +1,33 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../data/seoData'
 import { SITE_INFO } from '../data/siteData'
 
-export function TermsPage() {
-  useEffect(() => {
-    document.title = `Terms and Conditions | ${SITE_INFO.name}`
-  }, [])
+const TERMS_TITLE = `Terms and Conditions | ${SITE_INFO.name}`
+const TERMS_DESC =
+  'Terms and conditions governing use of the Diamond Basalt Rebar website, technical documentation, and product inquiry services.'
 
+export function TermsPage() {
   return (
     <article>
+      <SeoHead
+        title={TERMS_TITLE}
+        description={TERMS_DESC}
+        path="/terms"
+        jsonLd={[
+          buildWebPageSchema({
+            name: TERMS_TITLE,
+            description: TERMS_DESC,
+            path: '/terms',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Terms and Conditions', path: '/terms' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Terms and Conditions' }]}
         eyebrow="Legal & Governance"

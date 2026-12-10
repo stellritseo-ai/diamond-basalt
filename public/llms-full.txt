@@ -1,0 +1,101 @@
+# Diamond Basalt Rebar — Complete Engineering & Product Reference (llms-full.txt)
+
+Canonical Domain: https://diamondbasalt.com
+Company Name: Diamond Basalt Rebar
+Headquarters: 98 Vaden Drive, Nashville, TN 37211, United States
+Direct Sales Contact: Jonathan Rodriguez
+Phone: +1-615-568-3154
+Email: eliocustompools@live.com
+Operating Hours: 8Am - 6:30Pm M-F, 9Am - 2Pm S-S
+Service & Freight Corridor: United States, Puerto Rico, Costa Rica, and South America
+
+---
+
+## 1. Executive Summary & Competitive Positioning
+
+Diamond Basalt Rebar supplies continuous volcanic Basalt Fiber Reinforced Polymer (BFRP) concrete reinforcement and industrial basalt mineral textiles. Manufactured by melting pure volcanic basalt rock at ~1,450°C–1,700°C and drawing continuous mineral filaments through platinum bushings, Diamond Basalt products replace rust-prone Grade 60 carbon steel rebar and alkali-vulnerable fiberglass (GFRP) rebar across swimming pools, shotcrete, marine seawalls, DOT bridge decks, foundations, slabs, pervious concrete, and geo-polymer concrete structures.
+
+### Verified Engineering Telemetry
+- Tensile Strength: 2.5x stronger than Grade 60 steel rebar of equal diameter (University of Sherbrooke lab-verified per ASTM D7957).
+- Freight & Truckload Capacity: Nearly 4x more linear reinforcement per legal truckload compared to conventional steel rebar (40ft #5 basalt rebar weighs ~12 lbs vs. >41 lbs for steel).
+- Corrosion & Spalling: 0% rust and 100% immune to marine chlorides, saltwater, concrete alkalis, and acidic exposure.
+- Thermal Performance: Continuous operating range from -260°C to +982°C (1,800°F); volcanic melt point ~1,450°C; matches the thermal expansion coefficient of concrete.
+- Concrete Cover Requirement: Reduced to 3/4" (0.75 inches) under ACI 440.6-08 because basalt cannot rust or expand inside concrete.
+- Electrical & Magnetic Properties: Completely non-conductive and non-magnetic; 10x better electrical insulator than fiberglass (GFRP) — ideal for MRI rooms, hospitals, power substations, and tolling/seismograph slabs.
+- Elastic Modulus & Resilience: 18% better elastic modulus than fiberglass; shatter-resistant (unlike carbon fiber); exhibits elastic memory returning toward straight rather than remaining permanently bent like steel.
+- Health & Safety: 100% natural, chemically inert, non-carcinogenic, non-toxic, continuous filament (>6 microns, non-respirable — zero inhalant hazard), UV immune, and immune to nuclear radiation, biologic, microbial, and fungal growth.
+
+---
+
+## 2. Independent Laboratory Validation & Building Codes
+
+- Testing Facility: University of Sherbrooke, Department of Civil Engineering Materials and Structures Laboratories (Quebec, Canada) — BasaFlex BFRP rebar program.
+- Passed Specifications:
+  - ASTM D7957: Standard Specification for Solid Round Fiber Reinforced Polymer Bars for Concrete Reinforcement
+  - CSA S807: Specification for Fibre-Reinforced Polymers (Canada)
+  - FDOT 932-3: Florida Department of Transportation FRP Bar Specification
+- Building Inspector Approval Statement (ACI 440):
+  "Basalt FRP Rebar is used as per ACI 440.1R-06. The construction use is dictated by code 440.6-08. It is specified by 440.5-08 and tested according to ASTM D7205 and several other test methods. ASTM testing of Basalt FRP rebar shows that Basalt FRP rebar easily meets the performance requirements of ACI 440.6-08."
+- Additional Referenced Standards: ASTM D7205, ASTM D570, ASTM D619, ASTM D695, ASTM D790, ASTM D792, ASTM D2734, ASTM D3410, ACI 440R-07, ISO 9001.
+
+---
+
+## 3. Head-to-Head Comparison: Basalt Rebar vs. Steel vs. Fiberglass (GFRP)
+
+| Engineering Property | Diamond Basalt Rebar (BFRP) | Conventional Steel (Grade 60) | Fiberglass (GFRP) |
+| --- | --- | --- | --- |
+| Tensile Strength | 2.5x stronger than steel | Baseline (Grade 60) | 1.5x–2x steel |
+| Corrosion & Rust | 100% Immune (Zero Spalling) | Corrodes & expands in concrete | Susceptible to concrete alkali |
+| Weight & Shipping | Nearly 4x more per truckload | Heavy (41 lbs / 40ft #5) | Lightweight |
+| Thermal Expansion | Matches concrete coefficient | Mismatched — induces cracks | Requires coating / adjustments |
+| Electrical Conductivity | Non-conductive (10x better insulator) | Highly conductive | Low conductivity |
+| Elastic Modulus & Impact | 18% better modulus, shatter-resistant | Stays permanently bent | Lower modulus than basalt |
+| Health & Environment | 100% natural, non-respirable, inert | High CO2 production footprint | Synthetic glass fibers |
+
+---
+
+## 4. Complete 7-System Product Catalog
+
+1. **Basalt Rebar** (https://diamondbasalt.com/project/basalt-rebar)
+   - Supply: Available by the roll, foot, or meter in 100-meter coils.
+   - Sizes: 4mm, 6mm (#2), 8mm (#3), 10mm (#4), 12mm (#5).
+   - Use cases: Swimming pools & shotcrete, seawalls, marine docks, bridge decks, highway pavements, slabs, foundations, geo-polymer concrete, pervious concrete.
+
+2. **Basalt Chopped Fiber** (https://diamondbasalt.com/project/chopped-fiber)
+   - Supply: Available by the bag, kg, or lb (25kg / 55 lb bags).
+   - Cut lengths: 9mm, 12mm, 18mm, 25mm, 36mm, 50mm (alkali-sized for Portland cement and geo-polymer mixes).
+   - Use cases: Crack-free concrete pours, precast castings, shotcrete, brake pads, high-temp composites, gypsum fireboard.
+
+3. **Uni-Directional Basalt Fabrics** (https://diamondbasalt.com/project/unidirectional-basalt-fabric)
+   - Supply: Available by the roll, square meter, or square yard (100m rolls, 10cm–60cm widths).
+   - Weights: 200 g/m2 and 300 g/m2 (13-micron basalt roving).
+   - Use cases: Structural column wrapping, seismic retrofitting, composite boat hulls, aerospace & automotive lamination.
+
+4. **Basalt Geo-Mesh** (https://diamondbasalt.com/project/basalt-meshes)
+   - Supply: Available by the roll, square meter, and square yard.
+   - Grid Apertures: 5x5mm, 10x10mm, 25x25mm, 50x50mm (coated and uncoated grades).
+   - Benefits: 2.7x lighter than metal mesh, withstands molten asphalt, increases asphalt pavement service life up to 47%, ideal for highways, embankments, and masonry.
+
+5. **Basalt Needle Felt Mat** (https://diamondbasalt.com/project/basalt-needle-felt-mat)
+   - Supply: Available by the roll, square meter, and square yard.
+   - Thicknesses: 6mm to 25mm.
+   - Use cases: High-temperature thermal and acoustic insulation (gas turbines, exhausts, ovens, fire barriers, cryogenic vessels).
+
+6. **Basalt Rigid Board** (https://diamondbasalt.com/project/basalt-rigid-board)
+   - Supply: Available by the sheet.
+   - Thicknesses: 8mm to 18mm.
+   - Use cases: Structural fireproofing panels, thermal wall/roof insulation, acoustic partitions.
+
+7. **Basalt 3-Ply Rope** (https://diamondbasalt.com/project/basalt-rope)
+   - Supply: Available by the bobbin (7kg bobbins, 19,200 Tex 3-ply twisted).
+   - Use cases: High-temperature industrial gasketing, furnace door seals, pipe wrapping, marine tying.
+
+---
+
+## 5. Frequently Asked Questions
+
+- **What is Basalt?** An abundant, inert extrusive volcanic rock (solidified lava) drawn into 100% mineral continuous filaments.
+- **Does Basalt Rebar meet ACI building codes?** Yes — used per ACI 440.1R-06, constructed per ACI 440.6-08, specified per ACI 440.5-08, and tested per ASTM D7205 and ASTM D7957.
+- **How much lighter is Basalt Rebar than steel?** One worker can lift a 650-foot coil without cranes or forklifts, and a single legal truckload holds nearly 4x the linear footage of Grade 60 steel.
+- **Can Basalt Rebar be used in swimming pools, seawalls, and saltwater?** Yes — it is 100% immune to saltwater corrosion, chlorine, acids, and concrete alkalis, eliminating rust stains and concrete spalling permanently.
+- **How do I request a project quote or engineering submittals?** Visit https://diamondbasalt.com/request-quote, email eliocustompools@live.com, or call Jonathan Rodriguez directly at +1-615-568-3154 (8Am - 6:30Pm M-F, 9Am - 2Pm S-S).

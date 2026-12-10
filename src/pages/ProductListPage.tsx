@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
-import { PRODUCT_PROJECTS, SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import {
+  buildBreadcrumbSchema,
+  buildProductCatalogSchema,
+  buildWebPageSchema,
+} from '../data/seoData'
+import { PRODUCT_PROJECTS } from '../data/siteData'
 
 const FILTERS = [
   { id: 'all', label: 'All Products' },
@@ -22,17 +28,51 @@ function matchesFilter(slug: string, filterId: string) {
   return true
 }
 
+const CATALOG_TITLE =
+  'Basalt Product Catalog — BFRP Rebar, Chopped Fiber, Geo-Mesh & Fabrics | Diamond Basalt'
+const CATALOG_DESC =
+  'Browse 7 factory-direct volcanic basalt lines (27+ SKUs): BFRP rebar coils (4–12mm), chopped basalt fiber, geo-mesh, unidirectional fabric, 982°C needle felt mat, rigid board & 3-ply rope.'
+const CATALOG_KEYWORDS = [
+  'basalt rebar catalog',
+  'buy basalt rebar coils',
+  'basalt chopped fiber 25kg bags',
+  'basalt geo-mesh rolls',
+  'unidirectional basalt fabric',
+  'basalt needle felt insulation mat',
+  'basalt rigid board sheets',
+  '3-ply basalt rope',
+  'BFRP concrete reinforcement products',
+]
+
 export function ProductListPage() {
   const [activeFilter, setActiveFilter] = useState('all')
-
-  useEffect(() => {
-    document.title = `Basalt Product List | ${SITE_INFO.name}`
-  }, [])
 
   const visibleProducts = PRODUCT_PROJECTS.filter((p) => matchesFilter(p.slug, activeFilter))
 
   return (
     <article>
+      <SeoHead
+        title={CATALOG_TITLE}
+        description={CATALOG_DESC}
+        path="/basalt-product-list"
+        keywords={CATALOG_KEYWORDS}
+        ogImage="/uploads/2016/06/Basalt-Reinforcing-Bar-Pack.jpg"
+        ogImageAlt="Diamond Basalt Rebar, Chopped Fiber, Geo-Mesh and Basalt Composite Product Catalog"
+        jsonLd={[
+          buildWebPageSchema({
+            name: CATALOG_TITLE,
+            description: CATALOG_DESC,
+            path: '/basalt-product-list',
+            type: 'CollectionPage',
+            image: '/uploads/2016/06/Basalt-Reinforcing-Bar-Pack.jpg',
+          }),
+          buildProductCatalogSchema(),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Basalt Product List', path: '/basalt-product-list' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Basalt Product List' }]}
         eyebrow="Full Product Catalog"
@@ -83,7 +123,7 @@ export function ProductListPage() {
                   <div className="ip-product-card__media">
                     <img
                       src={project.featuredImage}
-                      alt={project.title}
+                      alt={`${project.heading} — ${project.subheading} by Diamond Basalt Rebar`}
                       loading={idx < 3 ? undefined : 'lazy'}
                       fetchPriority={idx === 0 ? 'high' : undefined}
                     />

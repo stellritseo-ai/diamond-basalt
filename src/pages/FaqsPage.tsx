@@ -1,16 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
 import { QuoteCtaSection } from '../components/QuoteCtaSection'
-import { SITE_INFO } from '../data/siteData'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema, buildFaqSchema } from '../data/seoData'
+
+const FAQS_TITLE =
+  'Basalt Rebar FAQs — ACI Codes, Geo-Mesh, Chopped Fiber & Safety | Diamond Basalt'
+const FAQS_DESC =
+  'Engineering answers on volcanic basalt rebar (BFRP), ACI 440.1R & 440.6-08 compliance, Basalt Geo-Mesh asphalt reinforcement, chopped concrete fiber, and 982°C fireproof basalt fabrics.'
+const FAQS_KEYWORDS = [
+  'basalt rebar FAQ',
+  'what is basalt rebar',
+  'does basalt rebar meet ACI 440 codes',
+  'what is basalt geo-mesh',
+  'basalt chopped fiber concrete uses',
+  'basalt woven fabric fire protection',
+  'is basalt fiber safe non-carcinogenic',
+  'basalt rebar vs fiberglass vs steel',
+]
 
 export function FaqsPage() {
   const accordionRef = useRef<HTMLElement>(null)
   const [allOpen, setAllOpen] = useState(false)
-
-  useEffect(() => {
-    document.title = `Basalt FAQs | ${SITE_INFO.name}`
-  }, [])
 
   const syncAllOpen = () => {
     const items = accordionRef.current?.querySelectorAll('details')
@@ -30,6 +42,22 @@ export function FaqsPage() {
 
   return (
     <article>
+      <SeoHead
+        title={FAQS_TITLE}
+        description={FAQS_DESC}
+        path="/faqs"
+        keywords={FAQS_KEYWORDS}
+        jsonLd={[
+          buildFaqSchema({
+            name: FAQS_TITLE,
+            description: FAQS_DESC,
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Basalt FAQs', path: '/faqs' },
+          ]),
+        ]}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Basalt FAQs' }]}
         eyebrow="Knowledge Base"
